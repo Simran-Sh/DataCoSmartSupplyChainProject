@@ -1,5 +1,15 @@
 # 📦 Supply Chain Analytics Project (PySpark)
 
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![PySpark](https://img.shields.io/badge/PySpark-3.5.1-orange)
+![Java](https://img.shields.io/badge/Java-17-red)
+![Pandas](https://img.shields.io/badge/Pandas-3.0-green)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10-yellow)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+![Status](https://img.shields.io/badge/Status-Active-success)
+
+------------------------------------------------------------------------
+
 ## 🎯 Project Objective
 
 The objective of this project is to build a scalable Supply Chain
@@ -138,6 +148,121 @@ Bar chart comparison of:
 -   Pandas performs better for small datasets due to lower startup
     overhead.
 
+--
+
+### Performance-Critical Aggregations
+- Heavy aggregations were performed using optimized Spark functions:
+  - `groupBy`
+  - `avg`
+  - `count`
+- Metrics such as average delivery delay and late delivery counts were calculated.
+
+**Outcome:**
+- Efficient distributed aggregations on large datasets.
+- No Python loops were used, ensuring optimal Spark execution.
+
+---
+
+### Spark Window Functions
+- Spark Window Functions were implemented to perform advanced analytics without collapsing data.
+- Calculated:
+  - Running totals
+  - Rolling averages
+- Used `Window.partitionBy()` and `Window.orderBy()`.
+
+**Outcome:**
+- Enabled cumulative and rolling analysis while preserving row-level data.
+
+---
+
+### DAG Analysis & Optimization
+- Spark execution plans were reviewed using **Spark UI (DAG Visualization)**.
+- Shuffle operations, stages, and task distribution were analyzed.
+- Resource utilization and execution flow were validated.
+
+**Outcome:**
+- Confirmed minimal shuffles and efficient resource usage.
+- Validated Spark’s optimized execution model.
+
+---
+
+### Power BI Dashboard
+**DAX Measures for**.
+- Supply Chain Measures
+- Clickstream Measures
+- Rolling & Revenue Measures
+
+**Supply Chain Measures**
+```
+Total Revenue = SUM(SupplyChainAgg[TotalSales])
+```
+
+```
+Avg Delay Days = AVERAGE(SupplyChainAgg[AvgDelayDays])
+```
+
+```
+Total Orders = SUM(SupplyChainAgg[OrderCount])
+```
+
+```
+Revenue by Region = 
+CALCULATE(
+    [Total Revenue],
+    ALLEXCEPT(SupplyChainAgg, SupplyChainAgg[OrderRegion])
+)
+```
+
+```
+% of Total Revenue = 
+DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(SupplyChainAgg)), 0)
+```
+
+**Clickstream Measures**
+
+```
+Total Clicks = SUM(ClickstreamUserAgg[TotalClicks])
+```
+
+```
+Avg Time on Page (min) = AVERAGE(ClickstreamUserAgg[AvgTimeOnPageSec]) / 60
+```
+
+```
+Engaged Users = COUNTROWS(ClickstreamUserAgg)
+```
+
+**Rolling & Revenue Measures**
+```
+7d Rolling Avg = AVERAGE(RollingSales7d[RollingAvgSales7d])
+```
+
+```
+Daily Revenue = SUM(CumulativeRevenue[DailyRevenue])
+```
+
+```
+Cumulative Revenue = SUM(CumulativeRevenue[CumulativeRevenue])
+```
+
+```
+Total Cumulative Revenue = 
+VAR LastDate = MAX(CumulativeRevenue[OrderDate])
+RETURN CALCULATE(SUM(CumulativeRevenue[CumulativeRevenue]), CumulativeRevenue[OrderDate] = LastDate)
+```
+
+**Built the 3-Page Story**
+- Supply Chain Performance by Region & Category
+![SupplyChainOverView](SupplyChainOverView.png)
+
+- User Engagement & Clickstream Analytics
+![ClickStreamuSEReNGAGEMENT](ClickStreamuSEReNGAGEMENT.png)
+
+- Revenue Trends & Delays
+![RevenueTrendDelays](RevenueTrendDelays.png)
+
+---
+
 ------------------------------------------------------------------------
 
 ## 🧠 Key Learnings
@@ -161,12 +286,18 @@ Bar chart comparison of:
 
 ------------------------------------------------------------------------
 
-## ✅ Project Status
+## 🔮 Future Enhancements
 
-Environment Stable\
-Spark Working\
-Benchmarking Completed\
-Ready for Advanced EDA and KPI Modeling
+-   Add transformation benchmarks (GroupBy, Join, Aggregations)
+-   Build Star Schema model
+-   Export results to Power BI dashboard
+-   Implement logging and modular pipeline structure
+
+------------------------------------------------------------------------
+
+## 📄 License
+
+This project is licensed under the MIT License.
 
 ------------------------------------------------------------------------
 
